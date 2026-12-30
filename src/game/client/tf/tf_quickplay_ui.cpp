@@ -2395,7 +2395,6 @@ void CQuickplayPanelBase::SetupMoreOptions()
 	pOpt->m_vecOptionNames.AddToTail( "#TF_Quickplay_RandomCrits_DontCare" ); pOpt->m_vecOptionSummaryNames.AddToTail( "#TF_Quickplay_RandomCrits_DontCare_Summary" );
 	pOpt->m_pConvar = &tf_quickplay_pref_disable_random_crits;
 	
-#if 0
 	COMPILE_TIME_ASSERT( kEAdvOption_DamageSpread == 4 );
 	pOpt = &m_vecAdvOptions[ m_vecAdvOptions.AddToTail() ];
 	pOpt->m_pszContainerName = "DamageSpreadOption";
@@ -2403,7 +2402,6 @@ void CQuickplayPanelBase::SetupMoreOptions()
 	pOpt->m_vecOptionNames.AddToTail( "#TF_Quickplay_DamageSpread_Enabled" ); pOpt->m_vecOptionSummaryNames.AddToTail( "#TF_Quickplay_DamageSpread_Enabled_Summary" );
 	pOpt->m_vecOptionNames.AddToTail( "#TF_Quickplay_DamageSpread_DontCare" ); pOpt->m_vecOptionSummaryNames.AddToTail( "#TF_Quickplay_DamageSpread_DontCare_Summary" );
 	pOpt->m_pConvar = &tf_quickplay_pref_enable_damage_spread;
-#endif
 
 	FOR_EACH_VEC( m_vecAdvOptions, idxAdvOpt )
 	{
