@@ -10,7 +10,7 @@ Contains the game code for Half-Life 2, HL2: DM and TF2.
 
 Clone the repository using the following command:
 
-`git clone https://github.com/ValveSoftware/source-sdk-2013`
+`git clone https://github.com/DumbFloppa/tf2-custom`
 
 ### Windows
 
@@ -39,6 +39,7 @@ The default launch options should be already filled in for the `Release` configu
 Requirements:
  - Source SDK 2013 Multiplayer installed via Steam
  - podman
+ - SELinux set to permissive or disabled.
 
 Inside the cloned directory, navigate to `src`, run:
 ```bash
