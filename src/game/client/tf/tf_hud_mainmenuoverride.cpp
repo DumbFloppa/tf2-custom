@@ -619,8 +619,6 @@ void CHudMainMenuOverride::ApplySchemeSettings( IScheme *scheme )
 		if ( pPanelToAddTooltipTipTo)
 		{
 			pPanelToAddTooltipTipTo->SetTooltip( m_pToolTip, pszTooltipText );
-
-			pPanelToAddTooltipTipTo->SetVisible(false);
 		}
 	};
 
