@@ -1,3 +1,3 @@
 #!/bin/bash
 
-BUILD_MODE=debug ./createallprojects
+BUILD_MODE=debug ./buildallprojects
