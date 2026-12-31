@@ -756,7 +756,8 @@ public:
 		AddFilter( vecServerFilters, "version_match", engine->GetProductVersionString() );
 		if ( GetUniverse() == k_EUniversePublic )
 		{
-			AddFilter( vecServerFilters, "secure", "1" );
+			//Disable VAC checks here too.
+                        //AddFilter( vecServerFilters, "secure", "1" );
 			// TODO(mcoms): TODOQUICKPLAY: allow p2p servers to be listed
 			//AddFilter( vecServerFilters, "dedicated", "1" );
 		}
@@ -1646,11 +1647,12 @@ protected:
 		if ( server.m_bPassword )
 			return false;
 		
-		if ( GetUniverse() == k_EUniversePublic )
-		{
-			if ( server.m_bSecure == false )
-				return false;
-		}
+		// Disable checks for secure server as VAC is disabled.
+                //if ( GetUniverse() == k_EUniversePublic )
+		//{
+		//	if ( server.m_bSecure == false )
+		//		return false;
+		//}
 
 		if ( server.m_nMaxPlayers > kTFQuickPlayMaxPlayers )
 			return false;
