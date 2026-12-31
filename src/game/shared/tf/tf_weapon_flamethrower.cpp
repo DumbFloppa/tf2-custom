@@ -50,6 +50,7 @@
 	ConVar  tf_flamethrower_velocityfadestart("tf_flamethrower_velocityfadestart", ".3", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Time at which attacker's velocity contribution starts to fade." );
 	ConVar  tf_flamethrower_velocityfadeend("tf_flamethrower_velocityfadeend", ".5", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Time at which attacker's velocity contribution finishes fading." );
 	ConVar	tf_flamethrower_burst_zvelocity( "tf_flamethrower_burst_zvelocity", "350", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
+    ConVar  tf_flamethrower_allow_airblast("tf_flamethrower_allow_airblast", "1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Enables or disables the flamethrower's secondary fire.");
 	const float	tf_flamethrower_burn_frequency = 0.075f;
 	const float	tf_flamethrower_afterburn_rate = 0.4f;
 
@@ -554,7 +555,7 @@ void CTFFlameThrower::ItemPostFrame()
 	int iAmmo = pOwner->GetAmmoCount( m_iPrimaryAmmoType );
 
 	m_bFiredSecondary = false;
-	if ( pOwner->IsAlive() && ( pOwner->m_nButtons & IN_ATTACK2 ) )
+	if ( tf_flamethrower_allow_airblast.GetBool() && pOwner->IsAlive() && ( pOwner->m_nButtons & IN_ATTACK2 ) )
 	{
 		SecondaryAttack();
 	}
