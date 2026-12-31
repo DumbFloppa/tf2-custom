@@ -50,7 +50,6 @@
 	ConVar  tf_flamethrower_velocityfadestart("tf_flamethrower_velocityfadestart", ".3", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Time at which attacker's velocity contribution starts to fade." );
 	ConVar  tf_flamethrower_velocityfadeend("tf_flamethrower_velocityfadeend", ".5", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Time at which attacker's velocity contribution finishes fading." );
 	ConVar	tf_flamethrower_burst_zvelocity( "tf_flamethrower_burst_zvelocity", "350", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
-    ConVar  tf_flamethrower_allow_airblast("tf_flamethrower_allow_airblast", "1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Enables or disables the flamethrower's secondary fire.");
 	const float	tf_flamethrower_burn_frequency = 0.075f;
 	const float	tf_flamethrower_afterburn_rate = 0.4f;
 
@@ -60,6 +59,7 @@
 ConVar	tf_debug_flamethrower("tf_debug_flamethrower", "0", FCVAR_CHEAT | FCVAR_REPLICATED, "Visualize the flamethrower damage." );
 ConVar  tf_flamethrower_boxsize("tf_flamethrower_boxsize", "12.0", FCVAR_CHEAT | FCVAR_REPLICATED, "Size of flame damage entities.", true, 1.f, true, 24.f );
 ConVar  tf_flamethrower_new_flame_offset( "tf_flamethrower_new_flame_offset", "40 5 0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Starting position relative to the flamethrower." );
+ConVar  tf_flamethrower_allow_airblast("tf_flamethrower_allow_airblast", "1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Enables or disables the flamethrower's secondary fire.");
 const float	tf_flamethrower_initial_afterburn_duration = 3.f;
 const float	tf_flamethrower_airblast_cone_angle = 35.0f;
 
