@@ -103,7 +103,7 @@ public:
 	void			DecrementActiveFlameCount( void );
 	void			ResetFlameHitCount( void );
 
-	virtual int		GetBuffType() { int iBuffType = 0; CALL_ATTRIB_HOOK_INT( iBuffType, set_buff_type ); return iBuffType; }
+	virtual int		GetBuffType();
 
 	float			GetProgress( void );
 	bool			IsRageFull( void ); // same as GetProgress() without the division by 100.0f

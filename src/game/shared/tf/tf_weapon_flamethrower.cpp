@@ -60,6 +60,18 @@ ConVar	tf_debug_flamethrower("tf_debug_flamethrower", "0", FCVAR_CHEAT | FCVAR_R
 ConVar  tf_flamethrower_boxsize("tf_flamethrower_boxsize", "12.0", FCVAR_CHEAT | FCVAR_REPLICATED, "Size of flame damage entities.", true, 1.f, true, 24.f );
 ConVar  tf_flamethrower_new_flame_offset( "tf_flamethrower_new_flame_offset", "40 5 0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Starting position relative to the flamethrower." );
 ConVar  tf_flamethrower_allow_airblast("tf_flamethrower_allow_airblast", "1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Enables or disables the flamethrower's secondary fire.");
+ConVar  tf_flamethrower_allow_mmmph("tf_flamethrower_allow_mmmph", "1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Enables or disables the Phlogistinator's MMMPH.");
+
+// No buff type while MMMPH is disabled: no MMMPH meter, buildup or full charge effect
+int CTFFlameThrower::GetBuffType()
+{
+	if ( !tf_flamethrower_allow_mmmph.GetBool() )
+		return 0;
+
+	int iBuffType = 0;
+	CALL_ATTRIB_HOOK_INT( iBuffType, set_buff_type );
+	return iBuffType;
+}
 const float	tf_flamethrower_initial_afterburn_duration = 3.f;
 const float	tf_flamethrower_airblast_cone_angle = 35.0f;
 
@@ -555,7 +567,7 @@ void CTFFlameThrower::ItemPostFrame()
 	int iAmmo = pOwner->GetAmmoCount( m_iPrimaryAmmoType );
 
 	m_bFiredSecondary = false;
-	if ( tf_flamethrower_allow_airblast.GetBool() && pOwner->IsAlive() && ( pOwner->m_nButtons & IN_ATTACK2 ) )
+	if ( ( tf_flamethrower_allow_airblast.GetBool() || GetBuffType() > 0 ) && pOwner->IsAlive() && ( pOwner->m_nButtons & IN_ATTACK2 ) )
 	{
 		SecondaryAttack();
 	}
@@ -1120,7 +1132,7 @@ void CTFFlameThrower::SetWeaponState( int nWeaponState )
 //-----------------------------------------------------------------------------
 void CTFFlameThrower::UseRage( void )
 {
-	if ( !IsRageFull() )
+	if ( !tf_flamethrower_allow_mmmph.GetBool() || !IsRageFull() )
 		return;
 
 	CTFPlayer *pPlayer = GetTFPlayerOwner();
@@ -2282,6 +2294,11 @@ void CTFFlameThrower::OnDataChanged(DataUpdateType_t updateType)
 			StopFullCritEffect();
 			m_MmmmphEffect.StopEffects();
 		}
+	}
+	else if ( m_bFullRageEffect )
+	{
+		// MMMPH was disabled while fully charged
+		StopFullCritEffect();
 	}
 }
 

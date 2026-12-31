@@ -17903,10 +17903,11 @@ void CTFPlayer::Taunt( taunts_t iTauntIndex, int iTauntConcept )
 	}
 	
 	CTFWeaponBase *pActiveWeapon = m_Shared.GetActiveTFWeapon();
+	extern ConVar tf_flamethrower_allow_mmmph;
 	if ( iTauntIndex == TAUNT_BASE_WEAPON )
 	{
 		// phlogistinator
-		if ( IsPlayerClass( TF_CLASS_PYRO ) && m_Shared.GetRageMeter() >= 100.0f && 
+		if ( tf_flamethrower_allow_mmmph.GetBool() && IsPlayerClass( TF_CLASS_PYRO ) && m_Shared.GetRageMeter() >= 100.0f && 
 			 StringHasPrefix( szResponse, "scenes/player/pyro/low/taunt01" ) )
 		{
 			// Pyro Rage!
