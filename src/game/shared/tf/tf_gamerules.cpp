@@ -4602,8 +4602,15 @@ void CTFGameRules::Activate()
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
+ConVar tf_grenadelauncher_direct_self_damage( "tf_grenadelauncher_direct_self_damage", "1", FCVAR_NOTIFY );
+
 bool CTFGameRules::AllowDamage( CBaseEntity *pVictim, const CTakeDamageInfo &info )
 {
+	// Disable self damage for direct pipes
+	CTFGrenadePipebombProjectile *pPipe = dynamic_cast< CTFGrenadePipebombProjectile *>( info.GetInflictor() );
+	if ( !tf_grenadelauncher_direct_self_damage.GetBool() && pVictim == info.GetAttacker() && pPipe && pPipe->GetEnemy() )
+		return false;
+
 	bool bRetVal = true;
 
 	if ( ( State_Get() == GR_STATE_TEAM_WIN ) && pVictim )
