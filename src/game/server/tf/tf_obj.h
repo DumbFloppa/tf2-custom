@@ -348,7 +348,7 @@ public:
 	Vector GetBuildCenterOfMass() { return m_vecBuildCenterOfMass; }
 protected:
 
-	virtual bool CanBeUpgraded() const { return !( IsDisposableBuilding() || IsMiniBuilding() ); }
+	virtual bool CanBeUpgraded() const { extern ConVar tf_sentrygun_allow_mini_upgrades; return !( IsDisposableBuilding() || ( IsMiniBuilding() && !tf_sentrygun_allow_mini_upgrades.GetBool() ) ); }
 	
 	virtual int  GetUpgradeMetalRequired();
 

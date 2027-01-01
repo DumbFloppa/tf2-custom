@@ -101,6 +101,7 @@ ConVar tf_obj_upgrade_per_hit( "tf_obj_upgrade_per_hit", "25", FCVAR_CHEAT | FCV
 ConVar tf_sentrygun_allow_upgrades( "tf_sentrygun_allow_upgrades", "1", FCVAR_NOTIFY );
 ConVar tf_dispenser_allow_upgrades( "tf_dispenser_allow_upgrades", "1", FCVAR_NOTIFY );
 ConVar tf_teleporter_allow_upgrades( "tf_teleporter_allow_upgrades", "1", FCVAR_NOTIFY );
+ConVar tf_sentrygun_allow_mini_upgrades( "tf_sentrygun_allow_mini_upgrades", "0", FCVAR_NOTIFY );
 ConVar object_verbose( "object_verbose", "0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Debug object system." );
 ConVar obj_damage_factor( "obj_damage_factor","0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Factor applied to all damage done to objects" );
 ConVar obj_child_damage_factor( "obj_child_damage_factor","0.25", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Factor applied to damage done to objects that are built on a buildpoint" );
@@ -2930,7 +2931,7 @@ bool CBaseObject::CanBeUpgraded( CTFPlayer *pPlayer )
 	if ( IsUpgrading() )
 		return false;
 
-	if ( IsMiniBuilding() || IsDisposableBuilding() )
+	if ( ( IsMiniBuilding() && !tf_sentrygun_allow_mini_upgrades.GetBool() ) || IsDisposableBuilding() )
 		return false;
 
 	// only engineers
@@ -3821,7 +3822,7 @@ int CBaseObject::GetMaxHealthForCurrentLevel( void )
 		CALL_ATTRIB_HOOK_INT_ON_OTHER( GetOwner(), iMaxHealth, mult_engy_building_health );
 	}
 	
-	if ( !IsMiniBuilding() && ( GetUpgradeLevel() > 1 ) )
+	if ( GetUpgradeLevel() > 1 )
 	{
 		float flMultiplier = pow( UPGRADE_LEVEL_HEALTH_MULTIPLIER, GetUpgradeLevel() - 1 );
 		iMaxHealth = (int)( iMaxHealth * flMultiplier );

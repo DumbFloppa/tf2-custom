@@ -382,7 +382,8 @@ void CObjectSentrygun::MakeMiniBuilding( CTFPlayer* pPlayer )
 //-----------------------------------------------------------------------------
 int CObjectSentrygun::GetMaxUpgradeLevel( )
 { 
-	if ( IsDisposableBuilding() || IsMiniBuilding() )
+	extern ConVar tf_sentrygun_allow_mini_upgrades;
+	if ( IsDisposableBuilding() || ( IsMiniBuilding() && !tf_sentrygun_allow_mini_upgrades.GetBool() ) )
 		return SENTRYGUN_MAX_LEVEL_MINI;
 
 	return BaseClass::GetMaxUpgradeLevel(); 
@@ -564,6 +565,11 @@ void CObjectSentrygun::StartUpgrading( void )
 	if ( !m_bCarryDeploy )
 	{
 		m_iAmmoShells = m_iMaxAmmoShells;
+	}
+
+	if ( IsMiniBuilding() )
+	{
+		m_nSkin = ( GetTeamNumber() == TF_TEAM_RED ) ? 0 : 1;
 	}
 
 	m_iState.Set( SENTRY_STATE_UPGRADING );
