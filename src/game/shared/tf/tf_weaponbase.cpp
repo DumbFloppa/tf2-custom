@@ -562,6 +562,8 @@ bool CTFWeaponBase::IsWeapon( int iWeapon ) const
 // -----------------------------------------------------------------------------
 ConVar tf_grenadelauncher_clip( "tf_grenadelauncher_clip", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Grenade Launcher clip size. -1 for the default." );
 ConVar tf_stickylauncher_clip( "tf_stickylauncher_clip", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Stickybomb Launcher clip size. -1 for the default." );
+ConVar tf_rocketlauncher_clip( "tf_rocketlauncher_clip", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Rocket Launcher clip size. -1 for the default." );
+ConVar tf_soldier_shotgun_clip( "tf_soldier_shotgun_clip", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Soldier Shotgun clip size. -1 for the default." );
 
 int	CTFWeaponBase::GetMaxClip1( void ) const
 {
@@ -581,6 +583,14 @@ int	CTFWeaponBase::GetMaxClip1( void ) const
 	else if ( iWeaponID == TF_WEAPON_PIPEBOMBLAUNCHER && tf_stickylauncher_clip.GetInt() > 0 )
 	{
 		flClip = tf_stickylauncher_clip.GetInt();
+	}
+	else if ( ( iWeaponID == TF_WEAPON_ROCKETLAUNCHER || iWeaponID == TF_WEAPON_ROCKETLAUNCHER_DIRECTHIT ) && tf_rocketlauncher_clip.GetInt() > 0 )
+	{
+		flClip = tf_rocketlauncher_clip.GetInt();
+	}
+	else if ( iWeaponID == TF_WEAPON_SHOTGUN_SOLDIER && tf_soldier_shotgun_clip.GetInt() > 0 )
+	{
+		flClip = tf_soldier_shotgun_clip.GetInt();
 	}
 
 	if ( flClip >= 0 )

@@ -12982,6 +12982,8 @@ bool CTFPlayer::CanDisguise_OnKill( void )
 //-----------------------------------------------------------------------------
 ConVar tf_grenadelauncher_reserve( "tf_grenadelauncher_reserve", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Demoman primary reserve ammo. -1 for the default." );
 ConVar tf_stickylauncher_reserve( "tf_stickylauncher_reserve", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Demoman secondary reserve ammo. -1 for the default." );
+ConVar tf_rocketlauncher_reserve( "tf_rocketlauncher_reserve", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Soldier primary reserve ammo. -1 for the default." );
+ConVar tf_soldier_shotgun_reserve( "tf_soldier_shotgun_reserve", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Soldier secondary reserve ammo. -1 for the default." );
 
 int	CTFPlayer::GetMaxAmmo( int iAmmoIndex, int iClassIndex /*= -1*/ )
 {
@@ -12996,6 +12998,17 @@ int	CTFPlayer::GetMaxAmmo( int iAmmoIndex, int iClassIndex /*= -1*/ )
 		else if ( iAmmoIndex == TF_AMMO_SECONDARY && tf_stickylauncher_reserve.GetInt() >= 0 )
 		{
 			iMax = tf_stickylauncher_reserve.GetInt();
+		}
+	}
+	else if ( ( iClassIndex == -1 ? m_PlayerClass.GetClassIndex() : iClassIndex ) == TF_CLASS_SOLDIER )
+	{
+		if ( iAmmoIndex == TF_AMMO_PRIMARY && tf_rocketlauncher_reserve.GetInt() >= 0 )
+		{
+			iMax = tf_rocketlauncher_reserve.GetInt();
+		}
+		else if ( iAmmoIndex == TF_AMMO_SECONDARY && tf_soldier_shotgun_reserve.GetInt() >= 0 )
+		{
+			iMax = tf_soldier_shotgun_reserve.GetInt();
 		}
 	}
 
