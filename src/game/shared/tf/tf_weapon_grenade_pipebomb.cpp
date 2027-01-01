@@ -48,6 +48,7 @@
 
 extern ConVar tf_grenadelauncher_max_chargetime;
 ConVar tf_grenadelauncher_chargescale( "tf_grenadelauncher_chargescale", "1.0", FCVAR_CHEAT | FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
+ConVar tf_grenadelauncher_wall_bounce( "tf_grenadelauncher_wall_bounce", "0", FCVAR_REPLICATED | FCVAR_NOTIFY, "Grenades stay live after bouncing." );
 ConVar tf_grenadelauncher_livetime( "tf_grenadelauncher_livetime", "0.8", FCVAR_CHEAT | FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY );
 extern ConVar tf_sticky_radius_ramp_time;
 extern ConVar tf_sticky_airdet_radius;
@@ -882,7 +883,10 @@ void CTFGrenadePipebombProjectile::VPhysicsCollision( int index, gamevcollisione
 
 		if ( m_bTouched == false )
 		{
-			SetDamage( GetDamageScaleOnWorldContact() * GetDamage() );
+			if ( !tf_grenadelauncher_wall_bounce.GetBool() )
+			{
+				SetDamage( GetDamageScaleOnWorldContact() * GetDamage() );
+			}
 
 			int iNoBounce = 0;
 			if ( GetLauncher() )
@@ -899,7 +903,10 @@ void CTFGrenadePipebombProjectile::VPhysicsCollision( int index, gamevcollisione
 			}
 		}
 		
-		m_bTouched = true;
+		if ( !tf_grenadelauncher_wall_bounce.GetBool() )
+		{
+			m_bTouched = true;
+		}
 		return;
 	}
 
