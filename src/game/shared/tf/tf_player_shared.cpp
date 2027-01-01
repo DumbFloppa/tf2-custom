@@ -12247,7 +12247,7 @@ bool CTFPlayer::CanAttack( int iCanAttackFlags )
 		return false;
 	}
 
-	if ( IsTaunting() )
+	if ( IsTaunting() && !( iCanAttackFlags & TF_CAN_ATTACK_FLAG_TAUNTING ) )
 		return false;
 
 	if ( m_Shared.InCond( TF_COND_PHASE ) == true )
