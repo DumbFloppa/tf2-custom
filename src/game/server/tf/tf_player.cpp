@@ -185,6 +185,7 @@ EHANDLE g_pLastSpawnPoints[TF_TEAM_COUNT];
 EHANDLE	g_hTestSub;
 
 ConVar tf_playerstatetransitions( "tf_playerstatetransitions", "-2", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "tf_playerstatetransitions <ent index or -1 for all>. Show player state transitions." );
+ConVar tf_soldier_shotgun_taunt_juggle( "tf_soldier_shotgun_taunt_juggle", "0", FCVAR_NOTIFY );
 ConVar tf_playergib( "tf_playergib", "1", FCVAR_NOTIFY, "Allow player gibbing. 0: never, 1: normal, 2: always", true, 0, true, 2 );
 
 ConVar tf_damageforcescale_other( "tf_damageforcescale_other", "6.0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
@@ -17868,7 +17869,16 @@ void CTFPlayer::Taunt( taunts_t iTauntIndex, int iTauntConcept )
 		break;
 	};
 
-	bTauntSucceeded = SpeakConceptIfAllowed( iTauntConcept, NULL, szResponse, AI_Response::MAX_RESPONSE_NAME );
+	if ( tf_soldier_shotgun_taunt_juggle.GetBool() && iTauntIndex == TAUNT_BASE_WEAPON && IsPlayerClass( TF_CLASS_SOLDIER ) &&
+		 m_Shared.GetActiveTFWeapon() && m_Shared.GetActiveTFWeapon()->GetWeaponID() == TF_WEAPON_SHOTGUN_SOLDIER )
+	{
+		V_strcpy_safe( szResponse, "scenes/player/soldier/low/taunt02_v1.vcd" );
+		bTauntSucceeded = PlayScene( szResponse ) > 0;
+	}
+	else
+	{
+		bTauntSucceeded = SpeakConceptIfAllowed( iTauntConcept, NULL, szResponse, AI_Response::MAX_RESPONSE_NAME );
+	}
 	if ( bTauntSucceeded )
 	{
 		OnTauntSucceeded( szResponse, iTauntIndex, iTauntConcept );
