@@ -560,6 +560,9 @@ bool CTFWeaponBase::IsWeapon( int iWeapon ) const
 // -----------------------------------------------------------------------------
 // Purpose:
 // -----------------------------------------------------------------------------
+ConVar tf_grenadelauncher_clip( "tf_grenadelauncher_clip", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Grenade Launcher clip size. -1 for the default." );
+ConVar tf_stickylauncher_clip( "tf_stickylauncher_clip", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Stickybomb Launcher clip size. -1 for the default." );
+
 int	CTFWeaponBase::GetMaxClip1( void ) const
 {
 	if ( IsEnergyWeapon() )
@@ -569,6 +572,17 @@ int	CTFWeaponBase::GetMaxClip1( void ) const
 
 	// Handle the itemdef mod first...
 	float flClip = BaseClass::GetMaxClip1();
+
+	const int iWeaponID = GetWeaponID();
+	if ( ( iWeaponID == TF_WEAPON_GRENADELAUNCHER || iWeaponID == TF_WEAPON_CANNON ) && tf_grenadelauncher_clip.GetInt() > 0 )
+	{
+		flClip = tf_grenadelauncher_clip.GetInt();
+	}
+	else if ( iWeaponID == TF_WEAPON_PIPEBOMBLAUNCHER && tf_stickylauncher_clip.GetInt() > 0 )
+	{
+		flClip = tf_stickylauncher_clip.GetInt();
+	}
+
 	if ( flClip >= 0 )
 	{
 		CALL_ATTRIB_HOOK_INT( flClip, mult_clipsize );

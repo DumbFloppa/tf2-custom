@@ -12980,9 +12980,25 @@ bool CTFPlayer::CanDisguise_OnKill( void )
 //-----------------------------------------------------------------------------
 // Purpose: 
 //-----------------------------------------------------------------------------
+ConVar tf_grenadelauncher_reserve( "tf_grenadelauncher_reserve", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Demoman primary reserve ammo. -1 for the default." );
+ConVar tf_stickylauncher_reserve( "tf_stickylauncher_reserve", "-1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Demoman secondary reserve ammo. -1 for the default." );
+
 int	CTFPlayer::GetMaxAmmo( int iAmmoIndex, int iClassIndex /*= -1*/ )
 {
 	int iMax = ( iClassIndex == -1 ) ? m_PlayerClass.GetData()->m_aAmmoMax[iAmmoIndex] : GetPlayerClassData( iClassIndex )->m_aAmmoMax[iAmmoIndex];
+
+	if ( ( iClassIndex == -1 ? m_PlayerClass.GetClassIndex() : iClassIndex ) == TF_CLASS_DEMOMAN )
+	{
+		if ( iAmmoIndex == TF_AMMO_PRIMARY && tf_grenadelauncher_reserve.GetInt() >= 0 )
+		{
+			iMax = tf_grenadelauncher_reserve.GetInt();
+		}
+		else if ( iAmmoIndex == TF_AMMO_SECONDARY && tf_stickylauncher_reserve.GetInt() >= 0 )
+		{
+			iMax = tf_stickylauncher_reserve.GetInt();
+		}
+	}
+
 	if ( iAmmoIndex == TF_AMMO_PRIMARY )
 	{
 		CALL_ATTRIB_HOOK_INT( iMax, mult_maxammo_primary );
