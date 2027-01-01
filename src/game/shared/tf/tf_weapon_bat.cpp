@@ -106,6 +106,7 @@ PRECACHE_WEAPON_REGISTER( tf_projectile_stun_ball );
 #if defined( GAME_DLL )
 ConVar tf_scout_stunball_base_duration( "tf_scout_stunball_base_duration", "6.0", FCVAR_DEVELOPMENTONLY );
 ConVar tf_scout_stunball_base_speed( "tf_scout_stunball_base_speed", "3000", FCVAR_DEVELOPMENTONLY );
+ConVar tf_scout_stunball_full_stun( "tf_scout_stunball_full_stun", "1", FCVAR_NOTIFY, "Enables or disables the old Sandman stun." );
 ConVar sv_proj_stunball_damage( "sv_proj_stunball_damage", "15", FCVAR_DEVELOPMENTONLY );
 #endif
 // -- TFStunBall
@@ -751,6 +752,11 @@ void CTFStunBall::ApplyBallImpactEffectOnVictim( CBaseEntity *pOther )
 			{
 				iStunFlags |= TF_STUN_CONTROLS; 
 			}
+		}
+		else if ( tf_scout_stunball_full_stun.GetBool() )
+		{
+			iStunFlags |= ( bMax ) ? TF_STUN_CONTROLS : TF_STUN_LOSER_STATE;
+			flStunAmount = ( bMax ) ? 1.f : flStunAmount;
 		}
 
 		CTF_GameStats.Event_PlayerStunBall( pOwner, ( bMax ) ? true : false );

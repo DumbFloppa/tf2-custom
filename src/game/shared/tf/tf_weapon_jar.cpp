@@ -1009,6 +1009,9 @@ CTFProjectile_Cleaver::CTFProjectile_Cleaver()
 //-----------------------------------------------------------------------------
 // Purpose:
 //-----------------------------------------------------------------------------
+ConVar tf_cleaver_long_range_minicrit( "tf_cleaver_long_range_minicrit", "0", FCVAR_NOTIFY, "Enables or disables Flying Guillotine mini-crits at long range." );
+ConVar tf_cleaver_crit_stunned( "tf_cleaver_crit_stunned", "0", FCVAR_NOTIFY, "Enables or disables Flying Guillotine crits on stunned players." );
+
 void CTFProjectile_Cleaver::OnHit( CBaseEntity *pOther )
 {
 	SetModelName( NULL_STRING );//invisible
@@ -1063,10 +1066,11 @@ void CTFProjectile_Cleaver::OnHit( CBaseEntity *pOther )
 	info.SetInflictor( pInflictor ); 
 	info.SetWeapon( pInflictor );
 	info.SetDamage( GetDamage() );
-	info.SetDamageCustom( TF_DMG_CUSTOM_CLEAVER );
+	const bool bMiniCrit = tf_cleaver_long_range_minicrit.GetBool() && flLifeTime >= FLIGHT_TIME_TO_REDUCE_COOLDOWN * 2.f;
+	info.SetDamageCustom( bMiniCrit ? TF_DMG_CUSTOM_CLEAVER_CRIT : TF_DMG_CUSTOM_CLEAVER );
 	info.SetDamagePosition( GetAbsOrigin() );
 	int iDamageType = GetDamageType();
-	if ( IsCritical() )
+	if ( IsCritical() || ( tf_cleaver_crit_stunned.GetBool() && pPlayer->m_Shared.InCond( TF_COND_STUNNED ) ) )
 	{
 		iDamageType |= DMG_CRITICAL;
 	}
