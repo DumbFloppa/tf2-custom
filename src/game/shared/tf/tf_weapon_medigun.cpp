@@ -86,6 +86,7 @@ ConVar tf_medigun_autoheal( "tf_medigun_autoheal", "1", FCVAR_CLIENTDLL | FCVAR_
 ConVar tf_medigun_lagcomp(  "tf_medigun_lagcomp", "1", FCVAR_DEVELOPMENTONLY );
 #endif
 
+ConVar tf_medigun_holster_uber_drain( "tf_medigun_holster_uber_drain", "1", FCVAR_REPLICATED | FCVAR_NOTIFY, "Enables or disables uber drain while the Medi Gun is holstered." );
 ConVar weapon_vaccinator_resist_duration( "weapon_vaccinator_resist_duration", "3", FCVAR_CHEAT | FCVAR_REPLICATED | FCVAR_DEVELOPMENTONLY, "Amount of time it takes the a full charge of the vaccinator to be released." );
 
 static const char *s_pszMedigunHealTargetThink = "MedigunHealTargetThink";
@@ -1423,7 +1424,10 @@ void CWeaponMedigun::ItemHolsterFrame( void )
 {
 	BaseClass::ItemHolsterFrame();
 
-	DrainCharge();
+	if ( tf_medigun_holster_uber_drain.GetBool() )
+	{
+		DrainCharge();
+	}
 }
 
 //-----------------------------------------------------------------------------
