@@ -422,15 +422,12 @@ void CTFPipebombLauncher::ItemBusyFrame( void )
 	BaseClass::ItemBusyFrame();
 }
 
-ConVar tf_stickybomb_taunt_detonate( "tf_stickybomb_taunt_detonate", "0", FCVAR_REPLICATED | FCVAR_NOTIFY, "Enables or disables detonating stickybombs while taunting." );
-
 //-----------------------------------------------------------------------------
 // Purpose: Detonate active pipebombs
 //-----------------------------------------------------------------------------
 void CTFPipebombLauncher::SecondaryAttack( void )
 {
-	CTFPlayer *pOwner = ToTFPlayer( GetOwner() );
-	if ( !pOwner || !pOwner->CanAttack( tf_stickybomb_taunt_detonate.GetBool() ? TF_CAN_ATTACK_FLAG_TAUNTING : TF_CAN_ATTACK_FLAG_NONE ) )
+	if ( !CanAttack() )
 		return;
 
 	if ( m_iPipebombCount )
