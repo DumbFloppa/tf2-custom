@@ -98,10 +98,10 @@ ConVar tf_obj_gib_velocity_max( "tf_obj_gib_velocity_max", "450", FCVAR_CHEAT | 
 ConVar tf_obj_gib_maxspeed( "tf_obj_gib_maxspeed", "800", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 ConVar tf_obj_upgrade_per_hit( "tf_obj_upgrade_per_hit", "25", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY );
 
-ConVar tf_sentrygun_allow_upgrades( "tf_sentrygun_allow_upgrades", "1", FCVAR_NOTIFY );
-ConVar tf_dispenser_allow_upgrades( "tf_dispenser_allow_upgrades", "1", FCVAR_NOTIFY );
-ConVar tf_teleporter_allow_upgrades( "tf_teleporter_allow_upgrades", "1", FCVAR_NOTIFY );
-ConVar tf_sentrygun_allow_mini_upgrades( "tf_sentrygun_allow_mini_upgrades", "0", FCVAR_NOTIFY );
+extern ConVar tf_sentrygun_allow_upgrades;
+extern ConVar tf_dispenser_allow_upgrades;
+extern ConVar tf_teleporter_allow_upgrades;
+extern ConVar tf_sentrygun_allow_mini_upgrades;
 ConVar object_verbose( "object_verbose", "0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Debug object system." );
 ConVar obj_damage_factor( "obj_damage_factor","0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Factor applied to all damage done to objects" );
 ConVar obj_child_damage_factor( "obj_child_damage_factor","0.25", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY, "Factor applied to damage done to objects that are built on a buildpoint" );

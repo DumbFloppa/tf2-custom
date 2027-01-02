@@ -971,6 +971,9 @@ void C_BaseObject::GetTargetIDDataString( OUT_Z_BYTECAP(iMaxLenInBytes) wchar_t 
 	if ( !pLocalPlayer )
 		return;
 
+	if ( !CanShowUpgrade() )
+		return;
+
 	// Sentryguns have models for each level, so we don't show it in their target ID.
 	bool bShowLevel = ( GetType() != OBJ_SENTRYGUN );
 
@@ -1010,23 +1013,20 @@ void C_BaseObject::GetTargetIDDataString( OUT_Z_BYTECAP(iMaxLenInBytes) wchar_t 
 	}
 
 	// level 1 and 2 show upgrade progress
-	if ( !IsMiniBuilding() && !IsDisposableBuilding() )
+	_snwprintf( wszUpgradeProgress, ARRAYSIZE(wszUpgradeProgress) - 1, L"%d / %d", m_iUpgradeMetal, GetUpgradeMetalRequired() );
+	wszUpgradeProgress[ ARRAYSIZE(wszUpgradeProgress)-1 ] = '\0';
+	if ( bShowLevel )
 	{
-		_snwprintf( wszUpgradeProgress, ARRAYSIZE(wszUpgradeProgress) - 1, L"%d / %d", m_iUpgradeMetal, GetUpgradeMetalRequired() );
-		wszUpgradeProgress[ ARRAYSIZE(wszUpgradeProgress)-1 ] = '\0';
-		if ( bShowLevel )
-		{
-			g_pVGuiLocalize->ConstructString( sDataString, iMaxLenInBytes, g_pVGuiLocalize->Find("#TF_playerid_object_upgrading_level"),
-				2,
-				wszLevel,
-				wszUpgradeProgress );
-		}
-		else
-		{
-			g_pVGuiLocalize->ConstructString( sDataString, iMaxLenInBytes, g_pVGuiLocalize->Find("#TF_playerid_object_upgrading"),
-				1,
-				wszUpgradeProgress );
-		}
+		g_pVGuiLocalize->ConstructString( sDataString, iMaxLenInBytes, g_pVGuiLocalize->Find("#TF_playerid_object_upgrading_level"),
+			2,
+			wszLevel,
+			wszUpgradeProgress );
+	}
+	else
+	{
+		g_pVGuiLocalize->ConstructString( sDataString, iMaxLenInBytes, g_pVGuiLocalize->Find("#TF_playerid_object_upgrading"),
+			1,
+			wszUpgradeProgress );
 	}
 }
 

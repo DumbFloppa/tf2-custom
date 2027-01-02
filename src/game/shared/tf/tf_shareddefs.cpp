@@ -1550,6 +1550,28 @@ const CObjectInfo* GetObjectInfo( int iObject )
 	return &g_ObjectInfos[iObject];
 }
 
+ConVar tf_sentrygun_allow_upgrades( "tf_sentrygun_allow_upgrades", "1", FCVAR_NOTIFY | FCVAR_REPLICATED );
+ConVar tf_dispenser_allow_upgrades( "tf_dispenser_allow_upgrades", "1", FCVAR_NOTIFY | FCVAR_REPLICATED );
+ConVar tf_teleporter_allow_upgrades( "tf_teleporter_allow_upgrades", "1", FCVAR_NOTIFY | FCVAR_REPLICATED );
+ConVar tf_sentrygun_allow_mini_upgrades( "tf_sentrygun_allow_mini_upgrades", "0", FCVAR_NOTIFY | FCVAR_REPLICATED );
+
+bool TFObjectUpgradesAllowed( int iObjectType, bool bMini )
+{
+	if ( bMini && !tf_sentrygun_allow_mini_upgrades.GetBool() )
+		return false;
+
+	if ( iObjectType == OBJ_SENTRYGUN )
+		return tf_sentrygun_allow_upgrades.GetBool();
+
+	if ( iObjectType == OBJ_DISPENSER )
+		return tf_dispenser_allow_upgrades.GetBool();
+
+	if ( iObjectType == OBJ_TELEPORTER )
+		return tf_teleporter_allow_upgrades.GetBool();
+
+	return true;
+}
+
 ConVar tf_cheapobjects( "tf_cheapobjects","0", FCVAR_CHEAT | FCVAR_DEVELOPMENTONLY | FCVAR_REPLICATED, "Set to 1 and all objects will cost 0" );
 
 //-----------------------------------------------------------------------------

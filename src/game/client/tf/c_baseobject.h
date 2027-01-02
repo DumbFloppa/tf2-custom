@@ -208,6 +208,7 @@ public:
 
 	bool				IsMiniBuilding() { return m_bMiniBuilding; }
 	bool				IsDisposableBuilding( void ) const { return m_bDisposableBuilding; }
+	bool				CanShowUpgrade( void ) { return !IsDisposableBuilding() && TFObjectUpgradesAllowed( GetType(), IsMiniBuilding() ); }
 
 // ITargetIDProvidesHint
 public:
