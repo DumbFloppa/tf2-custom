@@ -2972,7 +2972,7 @@ void CTFPlayerShared::ConditionGameRulesThink( void )
 	{
 		CWeaponMedigun *pWeapon = ( CWeaponMedigun* )m_pOuter->Weapon_OwnsThisID( TF_WEAPON_MEDIGUN );
 		extern ConVar tf_medigun_holster_uber_drain;
-		if ( pWeapon && pWeapon->IsReleasingCharge() && tf_medigun_holster_uber_drain.GetBool() )
+		if ( pWeapon && pWeapon->IsReleasingCharge() && ( tf_medigun_holster_uber_drain.GetBool() || m_pOuter->GetActiveTFWeapon() == pWeapon ) )
 		{
 			pWeapon->DrainCharge();
 		}
